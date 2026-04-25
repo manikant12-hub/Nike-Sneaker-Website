@@ -1,128 +1,103 @@
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/all";
-import React, { useRef } from "react";
+import React from "react";
 
 const ShoesDetails = () => {
+  const featureRows = [
+    {
+      id: "feature-shank",
+      title: ["3d shaped", "midfoot shank"],
+      image: "/images/tempo-sole.png",
+      imageClass: "w-[220px] sm:w-[280px] md:w-[360px]",
+      reverse: false,
+      text: "Designed for grip under pressure, the textured rubber outsole offers reliable traction and long-lasting durability. A precision-crafted outsole ensures confident footing, combining durability with responsive ground control.",
+    },
+    {
+      id: "feature-midsole",
+      title: ["phylon-injected", "midsole"],
+      image: "/images/tempo-2.png",
+      imageClass: "w-[230px] sm:w-[290px] md:w-[380px]",
+      reverse: true,
+      text: "Phylon-injected cushioning absorbs impact while maintaining a lightweight, responsive ride. Built for movement, this midsole delivers consistent comfort and smooth, stable transitions.",
+    },
+    {
+      id: "feature-mesh",
+      title: ["mesh", "innersleeve"],
+      image: "/images/tempo-3.png",
+      imageClass: "w-[230px] sm:w-[290px] md:w-[360px]",
+      reverse: false,
+      text: "A breathable mesh inner sleeve wraps the foot for a snug, sock-like fit and all-day comfort. Engineered mesh enhances airflow while maintaining a secure, adaptive feel during movement.",
+    },
+  ];
+
+  const performanceTags = [
+    "Traction Grip",
+    "Ultra Light",
+    "Eco Build",
+    "Impact Foam",
+    "Strong Stitch",
+    "Rapid Dry",
+  ];
+
   return (
-    <div className="min-h-screen w-screen  rounded-t-4xl bg-gradient-to-br from-[#fafafa] via-[#e5e5e5] to-[#404040]">
-      <div className="h-1/2 w-full flex items-center pt-20 ">
-        <div className="shoes-div h-full flex items-center w-[50%] ">
-          <img className="h-60 pl-2" src="/images/tempo-sole.png" alt="" />
-        </div>
+    <section id="features" className="w-screen rounded-t-3xl md:rounded-t-4xl bg-gradient-to-br from-[#fafafa] via-[#e5e5e5] to-[#404040] px-4 sm:px-6 md:px-10 py-16 md:py-24 overflow-hidden">
+      <div className="mx-auto max-w-7xl space-y-16 md:space-y-24">
+        {featureRows.map((feature) => (
+          <article
+            key={feature.id}
+            className={`grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center ${feature.reverse ? "md:[&>div:first-child]:order-2" : ""}`}
+          >
+            <div className="flex justify-center md:justify-start">
+              <img
+                className={`${feature.imageClass} drop-shadow-[0_24px_30px_rgba(0,0,0,0.35)]`}
+                src={feature.image}
+                alt={feature.title.join(" ")}
+              />
+            </div>
 
-        <div className="h-full w-[50%] p-5 pt-15 pl-15">
-          <div className="heading">
-            <h1 className="text-6xl uppercase text-black/90 font-black">
-              3d shaped
-            </h1>
-            <h1 className="text-6xl uppercase text-black/90 font-black">
-              midfoot shank
-            </h1>
-          </div>
+            <div>
+              <h2 className="text-3xl sm:text-4xl md:text-6xl uppercase text-black/90 font-black leading-[1.05]">
+                {feature.title[0]}
+                <br />
+                {feature.title[1]}
+              </h2>
+              <p className="font-light max-w-xl leading-7 mt-5 text-black/85 text-sm sm:text-base">
+                {feature.text}
+              </p>
+            </div>
+          </article>
+        ))}
 
-          <div className="para font-light w-150 leading-7 mt-5">
-            <p>
-              Designed for grip under pressure, the textured rubber outsole
-              offers reliable traction and long-lasting durability a
-              precision-crafted rubber outsole ensures confident footing,
-              combining durability with responsive ground control durable rubber
-              outsole built for maximum grip and control.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="h-1/2 mt-25 w-full flex items-center ">
-        <div className="h-full w-[50%] p-5 pt-15 pl-15">
-          <div className="heading mt-10 ">
-            <h1 className="text-6xl uppercase text-black/90 font-black">
-              phylon-injected
-            </h1>
-            <h1 className="text-6xl uppercase text-black/90 font-black">
-              midsole
-            </h1>
-          </div>
-
-          <div className="para font-light w-150 leading-7 mt-5">
-            <p>
-              Phylon-injected cushioning absorbs impact while maintaining a
-              lightweight, responsive ride. Built for movement, the phylon
-              midsole delivers consistent comfort without added weight. Designed
-              to handle impact, the injected phylon core provides smooth and
-              stable transitions..
-            </p>
-          </div>
-        </div>
-
-        <div className="shoes-div h-full flex items-center w-[50%] ">
-          <img className="h-100" src="/images/tempo-2.png" alt="" />
-        </div>
-      </div>
-
-      <div className="h-1/2 mt-25 w-full flex items-center ">
-        <div className="shoes-div h-full flex items-center w-[50%] ">
-          <img className="h-90 pl-20 " src="/images/tempo-3.png" alt="" />
-        </div>
-
-        <div className="h-full w-[50%] p-5 pt-15 pl-15">
-          <div className="heading">
-            <h1 className="text-6xl uppercase text-black/90 font-black">
-              mess innersleeve
-            </h1>
-          </div>
-
-          <div className="para font-light w-150 leading-7 mt-5">
-            <p>
-              A breathable mesh inner sleeve wraps the foot for a snug,
-              sock-like fit and all-day comfort. Lightweight mesh construction
-              enhances airflow while providing a secure, adaptive feel
-              Engineered mesh inner sleeve delivers targeted breathability and a
-              locked-in fit during movement.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="min-h-screen pt-20  w-screen relative ">
-        <div className="h-full relative w-full">
-          <h1 className="text-7xl pl-10 pb-10 font-black">
+        <div className="rounded-3xl bg-white/65 border border-black/5 p-6 sm:p-8 md:p-10">
+          <h2 className="text-4xl sm:text-5xl md:text-7xl font-black leading-[1.05] text-black/90">
             Performance <br /> that proves.
-          </h1>
+          </h2>
 
-          <img className="h-90 pl-50 pt" src="/images/nike-logo.png" alt="" />
+          <div className="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 items-center">
+            <div className="flex items-center justify-center lg:justify-start">
+              <img className="w-[120px] sm:w-[160px] md:w-[220px]" src="/images/nike-logo.png" alt="Nike logo" />
+            </div>
 
-          <img
-            className="h-90  absolute rotate-10  top-60 left-170 z-50"
-            src="/images/tempo-4.png"
-            alt=""
-          />
-
-          <div className="absolute top-150 left-130 bg-white rounded-full px-5 py-2 shadow-2xl inline-block">
-            <h1 className="font-black text-lg">Traction Grip</h1>
+            <div className="flex justify-center lg:justify-end">
+              <img
+                className="w-[260px] sm:w-[340px] md:w-[440px] lg:w-[520px] rotate-[8deg] drop-shadow-[0_28px_36px_rgba(0,0,0,0.35)]"
+                src="/images/tempo-4.png"
+                alt="Nike performance sneaker"
+              />
+            </div>
           </div>
 
-          <div className="absolute top-120 left-110 bg-white rounded-full px-5 py-2 shadow-2xl inline-block">
-            <h1 className="font-black text-lg">Ultra Light</h1>
-          </div>
-
-          <div className="absolute top-50 left-130 bg-white rounded-full px-5 py-2 shadow-2xl inline-block">
-            <h1 className="font-black text-lg">Eco Build</h1>
-          </div>
-
-          <div className="absolute top-20 left-200 bg-white rounded-full px-5 py-2 shadow-2xl inline-block">
-            <h1 className="font-black text-lg">Impact Foam</h1>
-          </div>
-          <div className="absolute top-60 left-280 bg-white rounded-full px-5 py-2 shadow-2xl inline-block">
-            <h1 className="font-black text-lg">Strong Stitch</h1>
-          </div>
-
-          <div className="absolute top-100 left-300 bg-white rounded-full px-5 py-2 shadow-2xl inline-block">
-            <h1 className="font-black text-lg">Rapid Dry</h1>
+          <div className="mt-8 flex flex-wrap gap-3">
+            {performanceTags.map((tag) => (
+              <span
+                key={tag}
+                className="bg-white rounded-full px-4 py-2 shadow-md inline-flex text-sm sm:text-base font-black text-black/90"
+              >
+                {tag}
+              </span>
+            ))}
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

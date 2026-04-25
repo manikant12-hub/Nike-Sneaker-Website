@@ -1,6 +1,5 @@
+import React, { useState, useRef } from "react";
 
-
-import React, { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,6 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const Footer = () => {
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
 
   // --- All Refs ---
   const footerRef = useRef(null);
@@ -21,6 +22,21 @@ const Footer = () => {
   const col5Ref = useRef(null);
 
   const bottomRef = useRef(null);
+
+  const handleNewsletterSubmit = (event) => {
+    event.preventDefault();
+
+    const trimmedEmail = email.trim();
+    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
+
+    if (!isValidEmail) {
+      setMessage("Please enter a valid email address.");
+      return;
+    }
+
+    setMessage("Thanks for subscribing. We'll keep you posted on new drops.");
+    setEmail("");
+  };
 
   useGSAP(() => {
 
@@ -109,8 +125,9 @@ const Footer = () => {
 
   return (
     <footer
+      id="contact"
       ref={footerRef}
-      className="min-h-screen w-screen bg-gradient-to-b from-[#0a0a0a] to-black text-white px-10 py-20 flex flex-col justify-between"
+      className="min-h-screen w-screen bg-gradient-to-b from-[#0a0a0a] to-black text-white px-4 sm:px-6 md:px-10 py-16 md:py-20 flex flex-col justify-between"
     >
 
       {/* TOP BIG CTA */}
@@ -126,22 +143,29 @@ const Footer = () => {
 
         <button
           ref={buttonRef}
-          className="mt-10 px-8 py-3 bg-white text-black font-semibold text-sm tracking-wide hover:bg-neutral-200 transition"
+          type="button"
+          onClick={() => {
+            if (typeof window !== "undefined") {
+              const element = window.document.getElementById("drops");
+              element?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }}
+          className="mt-10 px-8 py-3 bg-white text-black font-semibold text-sm tracking-wide hover:bg-neutral-200 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
         >
           Explore Collection
         </button>
       </div>
 
       {/* MIDDLE GRID */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-10 mt-20">
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-10 mt-16 md:mt-20">
 
         <div ref={col1Ref}>
           <h2 className="text-sm tracking-widest text-white/50 mb-4">PRODUCT</h2>
           <ul className="space-y-3 text-sm text-white/80">
-            <li className="hover:text-white transition">Running</li>
-            <li className="hover:text-white transition">Training</li>
-            <li className="hover:text-white transition">Basketball</li>
-            <li className="hover:text-white transition">Lifestyle</li>
+            <li><a href="#features" className="hover:text-white transition">Running</a></li>
+            <li><a href="#features" className="hover:text-white transition">Training</a></li>
+            <li><a href="#drops" className="hover:text-white transition">Basketball</a></li>
+            <li><a href="#drops" className="hover:text-white transition">Lifestyle</a></li>
           </ul>
         </div>
 
@@ -158,20 +182,20 @@ const Footer = () => {
         <div ref={col3Ref}>
           <h2 className="text-sm tracking-widest text-white/50 mb-4">COMPANY</h2>
           <ul className="space-y-3 text-sm text-white/80">
-            <li>About</li>
-            <li>Careers</li>
-            <li>News</li>
-            <li>Investors</li>
+            <li><a href="#home" className="hover:text-white transition">About</a></li>
+            <li><a href="#contact" className="hover:text-white transition">Careers</a></li>
+            <li><a href="#drops" className="hover:text-white transition">News</a></li>
+            <li><a href="#contact" className="hover:text-white transition">Investors</a></li>
           </ul>
         </div>
 
         <div ref={col4Ref}>
           <h2 className="text-sm tracking-widest text-white/50 mb-4">SUPPORT</h2>
           <ul className="space-y-3 text-sm text-white/80">
-            <li>Contact</li>
-            <li>Shipping</li>
-            <li>Returns</li>
-            <li>Help Center</li>
+            <li><a href="#contact" className="hover:text-white transition">Contact</a></li>
+            <li><a href="#faq" className="hover:text-white transition">Shipping</a></li>
+            <li><a href="#faq" className="hover:text-white transition">Returns</a></li>
+            <li><a href="#faq" className="hover:text-white transition">Help Center</a></li>
           </ul>
         </div>
 
@@ -180,16 +204,20 @@ const Footer = () => {
           <p className="text-sm text-white/60 mb-4">
             Get updates on new drops and exclusive offers.
           </p>
-          <div className="flex">
+          <form onSubmit={handleNewsletterSubmit} className="flex">
             <input
               type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
               placeholder="Email address"
-              className="w-full px-3 py-2 bg-white/10 text-sm outline-none"
+              className="w-full px-3 py-2 bg-white/10 text-sm outline-none focus-visible:ring-2 focus-visible:ring-white"
+              aria-label="Email address"
             />
-            <button className="px-4 bg-white text-black text-sm font-semibold">
+            <button type="submit" className="px-4 bg-white text-black text-sm font-semibold min-h-11">
               Join
             </button>
-          </div>
+          </form>
+          {message && <p className="text-xs text-white/70 mt-3">{message}</p>}
         </div>
 
       </div>
@@ -199,11 +227,11 @@ const Footer = () => {
         ref={bottomRef}
         className="flex flex-col md:flex-row justify-between items-center text-xs text-white/50 mt-10 border-t border-white/10 pt-6"
       >
-        <p>© 2026 Nike. All rights reserved.</p>
+        <p>&#169; 2026 Nike. All rights reserved.</p>
         <div className="flex gap-6 mt-4 md:mt-0">
-          <span className="hover:text-white transition">Privacy</span>
-          <span className="hover:text-white transition">Terms</span>
-          <span className="hover:text-white transition">Cookies</span>
+          <a href="#contact" className="hover:text-white transition">Privacy</a>
+          <a href="#contact" className="hover:text-white transition">Terms</a>
+          <a href="#contact" className="hover:text-white transition">Cookies</a>
         </div>
       </div>
 
